@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn more about FrameCraft Studio, our editors, story, and cinematic editing standards.">
+  <title>About Us | FrameCraft Studio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">FrameCraft</div>
+  </div>
+
+  <!-- Floating Background Shapes -->
+  <div class="floating-shapes-container">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo" onclick="window.location.href='index.html'">
+      FrameCraft<span class="logo-dot"></span>
+    </div>
+    <button class="hamburger">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li id="nav-auth-btn"><a href="login.html" class="nav-cta">Client Portal</a></li>
+    </ul>
+  </nav>
+
+  <!-- Banner Header -->
+  <section class="section" style="padding-top: 160px; padding-bottom: 60px; text-align: center;">
+    <div class="section-header">
+      <span class="section-subtitle">Our Philosophy</span>
+      <h1 class="section-title" style="font-size: 52px;">Driven By Visual Excellence</h1>
+      <p class="section-desc">We represent the bridge between premier content creators and elite video editors.</p>
+    </div>
+  </section>
+
+  <!-- The Story -->
+  <section class="section reveal-up" style="padding-top: 20px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+      <div class="glass-card" style="padding: 40px;">
+        <h3 style="font-size: 24px; margin-bottom: 20px; color: var(--accent-cyan);"><i class="fas fa-history"></i> The Story</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 15px;">
+          FrameCraft Studio was founded in 2024 to disrupt the cluttered and slow video editing agencies. Creators spent too much time managing editors, reviewing rough drafts, and formatting Google Drive shares.
+        </p>
+        <p style="color: var(--text-secondary);">
+          We automated the workspace flow. By building a custom dashboard interface directly integrated with Firebase storage, we allowed content creators to upload briefing intakes, while editors work on custom workbench tools.
+        </p>
+      </div>
+      <div>
+        <h2 style="font-size: 36px; margin-bottom: 20px;">We Don't Just Edit. We Craft Masterpieces.</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 25px;">
+          Every frame matters. A viewer decides to stay or click away within the first 3 seconds of a video. That is why our editors focus on hook pacing, auditory enhancement, and color grading depth.
+        </p>
+        <div style="display: flex; gap: 20px;">
+          <div style="text-align: center; flex: 1; padding: 15px; background: rgba(255,255,255,0.01); border: 1px solid var(--glass-border); border-radius: 12px;">
+            <div style="font-size: 32px; font-family: 'Outfit'; font-weight: 700; color: var(--accent-cyan);">98%</div>
+            <div style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase;">Retention Rate</div>
+          </div>
+          <div style="text-align: center; flex: 1; padding: 15px; background: rgba(255,255,255,0.01); border: 1px solid var(--glass-border); border-radius: 12px;">
+            <div style="font-size: 32px; font-family: 'Outfit'; font-weight: 700; color: var(--accent-purple);">100+</div>
+            <div style="font-size: 11px; color: var(--text-secondary); text-transform: uppercase;">Elite Editors</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section reveal-up" style="background: var(--bg-secondary);">
+    <div class="section-header">
+      <span class="section-subtitle">The Founders</span>
+      <h2 class="section-title">Behind FrameCraft</h2>
+    </div>
+    <div class="team-grid" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+      <div class="glass-card" style="padding: 30px; text-align: center;">
+        <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--gradient-primary); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 36px; color: var(--bg-primary);"><i class="fas fa-user-tie"></i></div>
+        <h3 style="font-size: 18px; margin-bottom: 5px;">Marcus Vance</h3>
+        <span style="color: var(--accent-cyan); font-size: 13px; text-transform: uppercase;">Co-Founder & Creative Director</span>
+        <p style="color: var(--text-secondary); font-size: 14px; margin-top: 15px;">Former Hollywood film colorist and commercial video director with 15+ years experience.</p>
+      </div>
+      <div class="glass-card" style="padding: 30px; text-align: center;">
+        <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--gradient-luxury); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 36px; color: var(--bg-primary);"><i class="fas fa-code"></i></div>
+        <h3 style="font-size: 18px; margin-bottom: 5px;">Sofia Albright</h3>
+        <span style="color: var(--accent-purple); font-size: 13px; text-transform: uppercase;">Co-Founder & CTO</span>
+        <p style="color: var(--text-secondary); font-size: 14px; margin-top: 15px;">DevOps specialist who built our cloud infrastructure and automated matching engine.</p>
+      </div>
+      <div class="glass-card" style="padding: 30px; text-align: center;">
+        <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--gradient-primary); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 36px; color: var(--bg-primary);"><i class="fas fa-users"></i></div>
+        <h3 style="font-size: 18px; margin-bottom: 5px;">James Chen</h3>
+        <span style="color: var(--accent-pink); font-size: 13px; text-transform: uppercase;">Head of Roster Relations</span>
+        <p style="color: var(--text-secondary); font-size: 14px; margin-top: 15px;">Focuses on managing, onboarding, and training editors to meet our standard protocols.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          FrameCraft<span class="logo-dot"></span>
+        </div>
+        <p>Premium video editing craft workspace matching creators and professional editors.</p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Client Portal</a></li>
+          <li><a href="register.html">Become an Editor</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><span style="font-size: 14px; color: var(--text-secondary);">info@framecraft.com</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 FrameCraft Studio. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/script.js"></script>
+  <script type="module" src="js/animations.js"></script>
+</body>
+</html>

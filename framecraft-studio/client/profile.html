@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Settings | FrameCraft Studio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/login.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">FrameCraft</div>
+  </div>
+
+  <div class="db-container">
+    
+    <!-- Sidebar -->
+    <aside class="db-sidebar">
+      <div class="db-sidebar-brand">
+        <div class="logo">
+          FrameCraft<span class="logo-dot"></span>
+        </div>
+      </div>
+      <nav class="db-sidebar-menu">
+        <ul>
+          <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+          <li><a href="projects.html"><i class="fas fa-film"></i> My Projects</a></li>
+          <li><a href="payments.html"><i class="fas fa-wallet"></i> Payments</a></li>
+          <li><a href="profile.html" class="active"><i class="fas fa-user-cog"></i> Profile Settings</a></li>
+        </ul>
+      </nav>
+      <div class="db-sidebar-footer">
+        <div class="db-user-profile">
+          <div class="db-user-avatar" id="client-avatar">C</div>
+          <div class="db-user-info">
+            <div class="db-user-name" id="client-display-name">Client Name</div>
+            <div class="db-user-role">Client Workspace</div>
+          </div>
+        </div>
+        <button class="btn-logout" id="btn-client-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="db-main">
+      <header class="db-header">
+        <div class="db-header-title">
+          <h2>My Profile Settings</h2>
+        </div>
+      </header>
+
+      <div class="db-content">
+        <div class="db-block glass-card" style="max-width: 600px;">
+          <h3 class="db-block-title" style="margin-bottom: 20px;">Account Details</h3>
+          
+          <div id="form-feedback-profile" class="form-feedback"></div>
+
+          <form id="client-profile-form">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <div class="form-control-wrapper">
+                <i class="far fa-user form-control-icon"></i>
+                <input type="text" id="profile-name" class="form-control" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Company Name</label>
+              <div class="form-control-wrapper">
+                <i class="fas fa-building form-control-icon"></i>
+                <input type="text" id="profile-company" class="form-control" placeholder="e.g. Acme Production" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <div class="form-control-wrapper">
+                <i class="fas fa-phone form-control-icon"></i>
+                <input type="tel" id="profile-phone" class="form-control" placeholder="+1 (555) 000-0000" required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary glow-on-hover" style="width: 100%; margin-top: 10px;">Save Profile Changes</button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script type="module" src="../js/script.js"></script>
+  <script type="module" src="../js/client.js"></script>
+  <script type="module">
+    import { logoutUser } from '../js/auth.js';
+    document.getElementById("btn-client-logout").addEventListener("click", logoutUser);
+  </script>
+</body>
+</html>

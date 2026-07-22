@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View pricing tiers and estimate video project costs using the FrameCraft Studio interactive calculator.">
+  <title>Pricing & Calculator | FrameCraft Studio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto 80px;
+    }
+    .pricing-card {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .pricing-card.premium {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 30px rgba(0, 242, 254, 0.15);
+      transform: scale(1.03);
+    }
+    .pricing-price {
+      font-size: 48px;
+      font-family: 'Outfit';
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 20px 0;
+    }
+    .pricing-price span {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+    .pricing-features {
+      list-style: none;
+      margin: 30px 0;
+      flex: 1;
+    }
+    .pricing-features li {
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pricing-features li i {
+      color: var(--accent-cyan);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">FrameCraft</div>
+  </div>
+
+  <!-- Floating Background Shapes -->
+  <div class="floating-shapes-container">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo" onclick="window.location.href='index.html'">
+      FrameCraft<span class="logo-dot"></span>
+    </div>
+    <button class="hamburger">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="pricing.html" class="active">Pricing</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li id="nav-auth-btn"><a href="login.html" class="nav-cta">Client Portal</a></li>
+    </ul>
+  </nav>
+
+  <!-- Banner Header -->
+  <section class="section" style="padding-top: 160px; padding-bottom: 60px; text-align: center;">
+    <div class="section-header">
+      <span class="section-subtitle">Flexible Rates</span>
+      <h1 class="section-title" style="font-size: 52px;">Transparent Packages</h1>
+      <p class="section-desc">Choose a monthly editing retainer or calculate custom video packages below.</p>
+    </div>
+  </section>
+
+  <!-- Pricing Tiers Grid -->
+  <section class="section" style="padding-top: 10px; padding-bottom: 60px;">
+    <div class="pricing-grid">
+      
+      <!-- Tier 1 -->
+      <div class="glass-card pricing-card">
+        <h3 style="font-size: 20px; color: var(--text-primary);">Creator Starter</h3>
+        <p style="color: var(--text-secondary); font-size: 13px; margin-top: 5px;">Perfect for growing YouTubers.</p>
+        <div class="pricing-price">$499<span>/month</span></div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check"></i> 4 YouTube Videos / month</li>
+          <li><i class="fas fa-check"></i> Up to 15 min raw footage</li>
+          <li><i class="fas fa-check"></i> Sound effects & overlay text</li>
+          <li><i class="fas fa-check"></i> 72 hour draft turnaround</li>
+          <li><i class="fas fa-check"></i> 2 rounds of revisions</li>
+        </ul>
+        <a href="contact.html?plan=creator" class="btn btn-secondary" style="width: 100%;">Select Plan</a>
+      </div>
+
+      <!-- Tier 2 -->
+      <div class="glass-card pricing-card premium">
+        <div style="background: var(--gradient-primary); color: var(--bg-primary); font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 4px 12px; border-radius: 50px; display: inline-block; align-self: flex-start; margin-bottom: 10px;">Most Popular</div>
+        <h3 style="font-size: 20px; color: var(--text-primary);">Growth Brand</h3>
+        <p style="color: var(--text-secondary); font-size: 13px; margin-top: 5px;">Ideal for professional content channels.</p>
+        <div class="pricing-price">$999<span>/month</span></div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check"></i> 8 YouTube Videos / month</li>
+          <li><i class="fas fa-check"></i> 4 TikTok / Reel edits included</li>
+          <li><i class="fas fa-check"></i> Unlimited raw footage file size</li>
+          <li><i class="fas fa-check"></i> Dedicated specialized editor</li>
+          <li><i class="fas fa-check"></i> 24-48 hour turnaround</li>
+          <li><i class="fas fa-check"></i> Unlimited revisions</li>
+        </ul>
+        <a href="contact.html?plan=growth" class="btn btn-primary glow-on-hover" style="width: 100%;">Select Plan</a>
+      </div>
+
+      <!-- Tier 3 -->
+      <div class="glass-card pricing-card">
+        <h3 style="font-size: 20px; color: var(--text-primary);">Scale Studio</h3>
+        <p style="color: var(--text-secondary); font-size: 13px; margin-top: 5px;">Best for agencies and businesses.</p>
+        <div class="pricing-price">$1,899<span>/month</span></div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check"></i> Unlimited Video editing</li>
+          <li><i class="fas fa-check"></i> Multi-channel formatting</li>
+          <li><i class="fas fa-check"></i> Motion graphics & VFX support</li>
+          <li><i class="fas fa-check"></i> Colorists review included</li>
+          <li><i class="fas fa-check"></i> Real-time Slack workspace sync</li>
+          <li><i class="fas fa-check"></i> Priority queue delivery</li>
+        </ul>
+        <a href="contact.html?plan=scale" class="btn btn-secondary" style="width: 100%;">Select Plan</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive Calculator -->
+  <section class="section reveal-up" style="background: var(--bg-secondary); border-top: 1px solid var(--glass-border);">
+    <div style="max-width: 900px; margin: 0 auto;">
+      <div class="section-header">
+        <span class="section-subtitle">Cost Estimator</span>
+        <h2 class="section-title">Calculate Project Budget</h2>
+        <p class="section-desc">Estimate rates in real-time based on edit parameters.</p>
+      </div>
+
+      <div class="glass-card" style="padding: 40px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px;">
+        <!-- Inputs -->
+        <div>
+          <div style="margin-bottom: 25px;">
+            <label style="display: block; font-size: 13px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; margin-bottom: 10px;">Video Format</label>
+            <select id="calc-format" style="width: 100%; padding: 12px; background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); border-radius: 8px; color: #fff; outline: none;">
+              <option value="youtube">YouTube Video (Paced Vlog/Review)</option>
+              <option value="shorts">Vertical Cuts (Reels / TikTok / Shorts)</option>
+              <option value="corporate">Corporate / Promo Video</option>
+              <option value="wedding">Cinematic Wedding Highlight</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom: 25px;">
+            <label style="display: block; font-size: 13px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; margin-bottom: 10px;">Final Length: <span id="calc-length-val" style="color: var(--accent-cyan);">10</span> Minutes</label>
+            <input type="range" id="calc-length" min="1" max="60" value="10" style="width: 100%; accent-color: var(--accent-cyan);">
+          </div>
+
+          <div style="margin-bottom: 25px;">
+            <label style="display: block; font-size: 13px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; margin-bottom: 10px;">Footage Size: <span id="calc-size-val" style="color: var(--accent-cyan);">20</span> GB</label>
+            <input type="range" id="calc-size" min="1" max="100" value="20" style="width: 100%; accent-color: var(--accent-cyan);">
+          </div>
+
+          <div>
+            <label style="display: block; font-size: 13px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; margin-bottom: 10px;">Delivery Priority</label>
+            <div style="display: flex; gap: 20px;">
+              <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text-secondary);">
+                <input type="radio" name="calc-priority" value="standard" checked style="accent-color: var(--accent-cyan);"> Standard (72h)
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text-secondary);">
+                <input type="radio" name="calc-priority" value="express" style="accent-color: var(--accent-cyan);"> Express (24h)
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cost Display -->
+        <div style="background: rgba(255,255,255,0.01); border: 1px solid var(--glass-border); border-radius: 16px; padding: 30px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+          <h4 style="font-size: 14px; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.05em;">Estimated Total</h4>
+          <div id="calc-total-cost" style="font-size: 54px; font-family: 'Outfit'; font-weight: 800; color: var(--accent-cyan); margin: 15px 0;">$350</div>
+          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 25px;">Subject to review based on editing complexity and asset requirements.</p>
+          <a href="contact.html" class="btn btn-primary glow-on-hover" style="width: 100%;">Book Custom Order</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          FrameCraft<span class="logo-dot"></span>
+        </div>
+        <p>Premium video editing craft workspace matching creators and professional editors.</p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/script.js"></script>
+  <script type="module" src="js/animations.js"></script>
+  <script>
+    // Live Cost Estimator scripts
+    document.addEventListener("DOMContentLoaded", () => {
+      const format = document.getElementById("calc-format");
+      const length = document.getElementById("calc-length");
+      const lengthVal = document.getElementById("calc-length-val");
+      const size = document.getElementById("calc-size");
+      const sizeVal = document.getElementById("calc-size-val");
+      const totalCost = document.getElementById("calc-total-cost");
+      const priorities = document.getElementsByName("calc-priority");
+
+      function calculate() {
+        lengthVal.textContent = length.value;
+        sizeVal.textContent = size.value;
+
+        // Base rates by format
+        let baseRate = 150;
+        const selectedFormat = format.value;
+        if (selectedFormat === 'youtube') baseRate = 200;
+        else if (selectedFormat === 'corporate') baseRate = 350;
+        else if (selectedFormat === 'wedding') baseRate = 500;
+        else if (selectedFormat === 'shorts') baseRate = 80;
+
+        // Add rate per minute of final output
+        let minuteRate = 15;
+        if (selectedFormat === 'corporate') minuteRate = 30;
+        else if (selectedFormat === 'wedding') minuteRate = 45;
+        else if (selectedFormat === 'shorts') minuteRate = 20;
+
+        let total = baseRate + (parseInt(length.value) * minuteRate);
+
+        // Add rate per GB of footage
+        total += parseInt(size.value) * 2;
+
+        // Express turnaround premium multiplier
+        let priorityVal = 'standard';
+        priorities.forEach(p => {
+          if (p.checked) priorityVal = p.value;
+        });
+
+        if (priorityVal === 'express') {
+          total = total * 1.35;
+        }
+
+        totalCost.textContent = `$${Math.round(total)}`;
+      }
+
+      format.addEventListener("change", calculate);
+      length.addEventListener("input", calculate);
+      size.addEventListener("input", calculate);
+      priorities.forEach(p => p.addEventListener("change", calculate));
+
+      calculate();
+    });
+  </script>
+</body>
+</html>

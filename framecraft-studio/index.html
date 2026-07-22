@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FrameCraft Studio - Premium cinematic video editing agency. We edit YouTube videos, Reels, TikToks, Wedding films, and Corporate promos.">
+  <title>FrameCraft Studio | Premium Video Editing Agency</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">FrameCraft</div>
+  </div>
+
+  <!-- Floating Background Shapes -->
+  <div class="floating-shapes-container">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <!-- Premium Fixed Glass Navigation -->
+  <nav class="navbar">
+    <div class="logo" onclick="window.location.href='index.html'">
+      FrameCraft<span class="logo-dot"></span>
+    </div>
+    <button class="hamburger">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li id="nav-auth-btn"><a href="login.html" class="nav-cta">Client Portal</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section" style="position: relative; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 20px;">
+    <!-- Cinematic Fullscreen Video Background -->
+    <video autoplay muted loop playsinline class="hero-video-bg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-creative-people-working-on-a-video-editor-41463-large.mp4" type="video/mp4">
+    </video>
+    <!-- Dark overlay for legibility -->
+    <div class="hero-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(8, 8, 10, 0.85); z-index: 1;"></div>
+
+    <div class="hero-content" style="position: relative; z-index: 5; max-width: 850px;">
+      <h1 class="reveal-up active" style="font-size: clamp(36px, 6vw, 68px); line-height: 1.1; margin-bottom: 20px;">
+        Cinematic Precision For <br>
+        <span class="typing-container" style="color: var(--accent-cyan);">
+          <span class="typing-text" data-words='["YouTube Videos", "Instagram Reels", "TikToks", "Corporate Promos", "Wedding Films"]'></span>
+        </span>
+      </h1>
+      <p class="reveal-up active" style="font-size: clamp(14px, 2vw, 18px); color: var(--text-secondary); margin-bottom: 40px; max-width: 650px; margin-left: auto; margin-right: auto;">
+        We craft raw footages into masterpieces. Work with a premier roster of hand-picked editors built for professional brands and creators.
+      </p>
+      <div class="hero-buttons reveal-up active" style="display: flex; gap: 20px; justify-content: center; align-items: center;">
+        <a href="contact.html" class="btn btn-primary glow-on-hover">Start Project</a>
+        <a href="portfolio.html" class="btn btn-secondary">View Portfolio</a>
+      </div>
+    </div>
+
+    <!-- Mouse Parallax Decorative Grid -->
+    <div class="parallax-mouse-item" data-parallax-strength="15" style="position: absolute; top: 15%; left: 10%; z-index: 2; opacity: 0.1; color: var(--accent-cyan); font-size: 80px; pointer-events: none;">
+      <i class="fas fa-film"></i>
+    </div>
+    <div class="parallax-mouse-item" data-parallax-strength="30" style="position: absolute; bottom: 20%; right: 10%; z-index: 2; opacity: 0.1; color: var(--accent-purple); font-size: 100px; pointer-events: none;">
+      <i class="fas fa-video"></i>
+    </div>
+
+    <!-- Animated Scroll Indicator -->
+    <div class="scroll-indicator" onclick="document.getElementById('stats-section').scrollIntoView({behavior: 'smooth'})">
+      <span>Scroll</span>
+      <div class="scroll-indicator-mouse">
+        <div class="scroll-indicator-wheel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics Counters -->
+  <section id="stats-section" class="section" style="background: var(--bg-secondary); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);">
+    <div class="stats-grid" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: center;">
+      <div class="stat-card">
+        <div class="stat-number" data-target="150" data-suffix="+" style="font-size: clamp(36px, 4vw, 48px); font-family: 'Outfit'; font-weight: 800; color: var(--accent-cyan);">0</div>
+        <div class="stat-label" style="font-size: 13px; color: var(--text-secondary); text-transform: uppercase; margin-top: 10px; letter-spacing: 0.1em;">Creators Served</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="5000" data-suffix="+" style="font-size: clamp(36px, 4vw, 48px); font-family: 'Outfit'; font-weight: 800; color: var(--accent-purple);">0</div>
+        <div class="stat-label" style="font-size: 13px; color: var(--text-secondary); text-transform: uppercase; margin-top: 10px; letter-spacing: 0.1em;">Videos Delivered</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="12" data-suffix="M+" style="font-size: clamp(36px, 4vw, 48px); font-family: 'Outfit'; font-weight: 800; color: var(--accent-pink);">0</div>
+        <div class="stat-label" style="font-size: 13px; color: var(--text-secondary); text-transform: uppercase; margin-top: 10px; letter-spacing: 0.1em;">Views Generated</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="99" data-suffix="%" style="font-size: clamp(36px, 4vw, 48px); font-family: 'Outfit'; font-weight: 800; color: var(--accent-cyan);">0</div>
+        <div class="stat-label" style="font-size: 13px; color: var(--text-secondary); text-transform: uppercase; margin-top: 10px; letter-spacing: 0.1em;">Satisfaction Rate</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company Introduction -->
+  <section class="section reveal-up">
+    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+      <div>
+        <span style="color: var(--accent-cyan); font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; font-size: 13px;">Crafting Masters</span>
+        <h2 style="font-size: 38px; color: var(--text-primary); margin: 15px 0 25px;">Why Brands Partner With FrameCraft Studio</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 20px;">
+          Traditional editing platforms are slow, generic, and inconsistent. FrameCraft matches you with top-tier, specialized video editors who live and breathe your format.
+        </p>
+        <p style="color: var(--text-secondary); margin-bottom: 30px;">
+          From Hollywood-level wedding edits to viral YouTube cuts, we manage the entire project dashboard workflow with cloud delivery tools.
+        </p>
+        <a href="about.html" class="btn btn-secondary">Learn Our Story</a>
+      </div>
+      <div class="glass-card" style="padding: 40px; border-radius: 24px; position: relative; overflow: hidden;">
+        <h3 style="font-size: 24px; margin-bottom: 20px;">The Studio Standard</h3>
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div style="display: flex; gap: 15px; align-items: flex-start;">
+            <i class="fas fa-bolt" style="color: var(--accent-cyan); font-size: 20px; margin-top: 3px;"></i>
+            <div>
+              <h4 style="font-size: 16px; margin-bottom: 5px;">24-48 Hour Turnaround</h4>
+              <p style="color: var(--text-secondary); font-size: 14px;">Fast draft delivery to keep your content engines consistency high.</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: 15px; align-items: flex-start;">
+            <i class="fas fa-crown" style="color: var(--accent-purple); font-size: 20px; margin-top: 3px;"></i>
+            <div>
+              <h4 style="font-size: 16px; margin-bottom: 5px;">Vetted Editors</h4>
+              <p style="color: var(--text-secondary); font-size: 14px;">Only the top 2% of editors pass our video-workbench review.</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: 15px; align-items: flex-start;">
+            <i class="fas fa-shield-halved" style="color: var(--accent-pink); font-size: 20px; margin-top: 3px;"></i>
+            <div>
+              <h4 style="font-size: 16px; margin-bottom: 5px;">Secure Cloud storage</h4>
+              <p style="color: var(--text-secondary); font-size: 14px;">Enterprise level safety protocols for your raw raw cuts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Preview Section -->
+  <section class="section reveal-up" style="background: var(--bg-secondary);">
+    <div class="section-header">
+      <span class="section-subtitle">What We Build</span>
+      <h2 class="section-title">Specialized Video Editing</h2>
+      <p class="section-desc">We deliver tailored styling matching different networks and target formats.</p>
+    </div>
+    <div class="services-grid" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+      <div class="glass-card accent-glow-card" style="padding: 30px;">
+        <i class="fab fa-youtube" style="font-size: 32px; color: var(--accent-cyan); margin-bottom: 20px;"></i>
+        <h3 style="font-size: 20px; margin-bottom: 12px;">YouTube Editing</h3>
+        <p style="color: var(--text-secondary); font-size: 14px;">Engaging pacing, custom animations, overlays, sounds designs, and thumbnails.</p>
+      </div>
+      <div class="glass-card accent-glow-card" style="padding: 30px;">
+        <i class="fab fa-instagram" style="font-size: 32px; color: var(--accent-purple); margin-bottom: 20px;"></i>
+        <h3 style="font-size: 20px; margin-bottom: 12px;">Instagram Reels</h3>
+        <p style="color: var(--text-secondary); font-size: 14px;">Fast hook pacing, custom animated auto-captions, sound effects to drive engagement.</p>
+      </div>
+      <div class="glass-card accent-glow-card" style="padding: 30px;">
+        <i class="fab fa-tiktok" style="font-size: 32px; color: var(--accent-pink); margin-bottom: 20px;"></i>
+        <h3 style="font-size: 20px; margin-bottom: 12px;">TikTok Editing</h3>
+        <p style="color: var(--text-secondary); font-size: 14px;">Hook loops, trending overlay references, fast styling to optimize algorithmic retention.</p>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 50px;">
+      <a href="services.html" class="btn btn-secondary">Explore All Services</a>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section reveal-up">
+    <div class="section-header">
+      <span class="section-subtitle">Creator Feedback</span>
+      <h2 class="section-title">Loved by High-Tier Brands</h2>
+    </div>
+    <div class="testimonials-grid" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+      <div class="glass-card" style="padding: 30px;">
+        <div style="display: flex; gap: 3px; color: #fbbf24; margin-bottom: 15px;">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px; font-style: italic;">
+          "FrameCraft completely transformed our production velocity. Our editor feels like a true extension of our creative team."
+        </p>
+        <div style="font-weight: 700; font-size: 15px;">Marcus Vlogs</div>
+        <div style="font-size: 12px; color: var(--text-muted);">2.5M Subscribers</div>
+      </div>
+      <div class="glass-card" style="padding: 30px;">
+        <div style="display: flex; gap: 3px; color: #fbbf24; margin-bottom: 15px;">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px; font-style: italic;">
+          "Their dashboard system is incredibly clean. Drag & drop uploads mean we waste zero minutes formatting links."
+        </p>
+        <div style="font-weight: 700; font-size: 15px;">Elena Carter</div>
+        <div style="font-size: 12px; color: var(--text-muted);">Marketing Lead, SaaS Corp</div>
+      </div>
+      <div class="glass-card" style="padding: 30px;">
+        <div style="display: flex; gap: 3px; color: #fbbf24; margin-bottom: 15px;">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px; font-style: italic;">
+          "The wedding film they cut was breathtaking. Every frame matched the musical pacing perfectly. Highly recommend!"
+        </p>
+        <div style="font-weight: 700; font-size: 15px;">Arthur & Sophia</div>
+        <div style="font-size: 12px; color: var(--text-muted);">Client</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section reveal-up" style="background: var(--bg-secondary);">
+    <div class="section-header">
+      <span class="section-subtitle">Common Questions</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-grid" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
+      <div class="glass-card" style="padding: 24px;">
+        <h3 style="font-size: 16px; margin-bottom: 8px;">How does the editor matching system work?</h3>
+        <p style="color: var(--text-secondary); font-size: 14px;">Once you upload a project with brief outlines, our admins assign an editor specializing in your niche. You can interact directly through dashboard updates.</p>
+      </div>
+      <div class="glass-card" style="padding: 24px;">
+        <h3 style="font-size: 16px; margin-bottom: 8px;">What if I require edits or revisions?</h3>
+        <p style="color: var(--text-secondary); font-size: 14px;">We offer unlimited revisions. You can preview draft links on the client workspace and submit time-stamped feedback.</p>
+      </div>
+      <div class="glass-card" style="padding: 24px;">
+        <h3 style="font-size: 16px; margin-bottom: 8px;">How do we share large raw footage?</h3>
+        <p style="color: var(--text-secondary); font-size: 14px;">You can paste Google Drive or Dropbox links directly in the new project portal, or drag-and-drop video cuts up to 5GB directly onto our cloud storage.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          FrameCraft<span class="logo-dot"></span>
+        </div>
+        <p>Premium video editing craft workspace matching creators and professional editors.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-discord"></i></a>
+        </div>
+      </div>
+      <div class="footer-links-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Client Portal</a></li>
+          <li><a href="register.html">Become an Editor</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><span style="font-size: 14px; color: var(--text-secondary);">info@framecraft.com</span></li>
+          <li><span style="font-size: 14px; color: var(--text-secondary);">+1 (555) 012-3456</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 FrameCraft Studio. All Rights Reserved.</div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/script.js"></script>
+  <script type="module" src="js/animations.js"></script>
+</body>
+</html>

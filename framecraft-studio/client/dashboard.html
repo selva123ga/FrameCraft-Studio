@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Dashboard | FrameCraft Studio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">FrameCraft</div>
+  </div>
+
+  <div class="db-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="db-sidebar">
+      <div class="db-sidebar-brand">
+        <div class="logo">
+          FrameCraft<span class="logo-dot"></span>
+        </div>
+      </div>
+      <nav class="db-sidebar-menu">
+        <ul>
+          <li><a href="dashboard.html" class="active"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+          <li><a href="projects.html"><i class="fas fa-film"></i> My Projects</a></li>
+          <li><a href="payments.html"><i class="fas fa-wallet"></i> Payments</a></li>
+          <li><a href="profile.html"><i class="fas fa-user-cog"></i> Profile Settings</a></li>
+        </ul>
+      </nav>
+      <div class="db-sidebar-footer">
+        <div class="db-user-profile">
+          <div class="db-user-avatar" id="client-avatar">C</div>
+          <div class="db-user-info">
+            <div class="db-user-name" id="client-display-name">Client Name</div>
+            <div class="db-user-role">Client Workspace</div>
+          </div>
+        </div>
+        <button class="btn-logout" id="btn-client-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="db-main">
+      <header class="db-header">
+        <div class="db-header-title">
+          <h2>Client Workspace Overview</h2>
+        </div>
+        <div class="db-header-actions">
+          <div class="db-notification-trigger">
+            <i class="far fa-bell animate-bell"></i>
+            <div class="db-notification-badge"></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="db-content">
+        <!-- Metrics Grid -->
+        <div class="db-grid-4">
+          <div class="db-card-metric glass-card">
+            <div class="db-metric-info">
+              <h3>Total Orders</h3>
+              <div class="db-metric-value" id="metric-total-projects">0</div>
+            </div>
+            <div class="db-metric-icon"><i class="fas fa-video"></i></div>
+          </div>
+          <div class="db-card-metric glass-card">
+            <div class="db-card-metric-info">
+              <h3 style="font-size: 13px; color: var(--text-secondary); text-transform: uppercase;">Awaiting Editor</h3>
+              <div class="db-metric-value" id="metric-pending-projects">0</div>
+            </div>
+            <div class="db-metric-icon"><i class="fas fa-user-clock"></i></div>
+          </div>
+          <div class="db-card-metric glass-card">
+            <div class="db-card-metric-info">
+              <h3 style="font-size: 13px; color: var(--text-secondary); text-transform: uppercase;">In Progress</h3>
+              <div class="db-metric-value" id="metric-active-projects">0</div>
+            </div>
+            <div class="db-metric-icon"><i class="fas fa-tasks"></i></div>
+          </div>
+          <div class="db-card-metric glass-card">
+            <div class="db-card-metric-info">
+              <h3 style="font-size: 13px; color: var(--text-secondary); text-transform: uppercase;">Delivered</h3>
+              <div class="db-metric-value" id="metric-completed-projects">0</div>
+            </div>
+            <div class="db-metric-icon"><i class="fas fa-check-double"></i></div>
+          </div>
+        </div>
+
+        <div class="db-row">
+          <!-- Submission Form -->
+          <div class="db-block glass-card">
+            <div class="db-block-header">
+              <h3 class="db-block-title">Start New Project Order</h3>
+            </div>
+            
+            <div id="form-feedback-project" class="form-feedback"></div>
+
+            <form id="new-project-form">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label">Project Title</label>
+                  <input type="text" id="proj-title" class="form-control" style="padding-left: 20px;" placeholder="e.g. Travel Vlog - Episode 4" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label">Select Service Package</label>
+                  <select id="proj-service" class="form-control" style="padding-left: 20px;" required>
+                    <option value="YouTube Editing">YouTube Editing</option>
+                    <option value="Instagram Reels">Instagram Reels</option>
+                    <option value="TikTok Editing">TikTok Editing</option>
+                    <option value="Wedding Films">Wedding Films</option>
+                    <option value="Corporate Videos">Corporate Videos</option>
+                    <option value="Motion Graphics">Motion Graphics</option>
+                    <option value="Color Grading">Color Grading</option>
+                    <option value="Thumbnail Design">Thumbnail Design</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Briefing & Design Instructions</label>
+                <textarea id="proj-desc" class="form-control" style="padding-left: 20px; resize: none;" rows="4" placeholder="Describe references, target style, sound effects, cuts, and title overlays..." required></textarea>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label">Google Drive Link (Optional)</label>
+                  <input type="url" id="proj-drive" class="form-control" style="padding-left: 20px;" placeholder="Paste folder share URL">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label">Dropbox Link (Optional)</label>
+                  <input type="url" id="proj-dropbox" class="form-control" style="padding-left: 20px;" placeholder="Paste folder share URL">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Or Drag-and-drop Raw Footage (Max 5GB)</label>
+                <div class="upload-dropzone" id="upload-dropzone">
+                  <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                  <div class="upload-text">Drag & drop project files here or <span>browse</span></div>
+                  <div class="upload-info">Supports MP4, MOV, ZIP. Maximum size: 5GB.</div>
+                  <input type="file" id="file-input" style="display: none;">
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label">Budget ($)</label>
+                  <input type="number" id="proj-budget" class="form-control" style="padding-left: 20px;" placeholder="e.g. 500" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label">Deadline</label>
+                  <input type="date" id="proj-deadline" class="form-control" style="padding-left: 20px;" required>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary glow-on-hover" style="width: 100%;">Create Order</button>
+            </form>
+          </div>
+
+          <!-- Quick Activity / Notification Logs -->
+          <div style="display: flex; flex-direction: column; gap: 30px;">
+            <div class="db-block glass-card" style="flex: 1;">
+              <h3 class="db-block-title" style="margin-bottom: 20px;"><i class="far fa-bell"></i> System Activity Logs</h3>
+              <div id="client-notifications-list">
+                <!-- Notifications loaded via client.js -->
+              </div>
+            </div>
+
+            <!-- Recent projects table on overview -->
+            <div class="db-block glass-card" style="padding: 24px;">
+              <h3 class="db-block-title" style="margin-bottom: 15px;">Recent Submissions</h3>
+              <div class="db-table-wrapper">
+                <table class="db-table">
+                  <thead>
+                    <tr>
+                      <th>Title</th>
+                      <th>Service</th>
+                      <th>Status</th>
+                      <th>Budget</th>
+                    </tr>
+                  </thead>
+                  <tbody id="client-recent-projects-table">
+                    <!-- Loaded via client.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script type="module" src="../js/script.js"></script>
+  <script type="module" src="../js/client.js"></script>
+  <script type="module">
+    import { logoutUser } from '../js/auth.js';
+    document.getElementById("btn-client-logout").addEventListener("click", logoutUser);
+  </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assigned Jobs | FrameCraft Studio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">FrameCraft</div>
+  </div>
+
+  <div class="db-container">
+    
+    <!-- Sidebar -->
+    <aside class="db-sidebar">
+      <div class="db-sidebar-brand">
+        <div class="logo">
+          FrameCraft<span class="logo-dot"></span>
+        </div>
+      </div>
+      <nav class="db-sidebar-menu">
+        <ul>
+          <li><a href="dashboard.html"><i class="fas fa-tasks"></i> Workbench</a></li>
+          <li><a href="assigned-projects.html" class="active"><i class="fas fa-video"></i> Assigned Jobs</a></li>
+          <li><a href="earnings.html"><i class="fas fa-wallet"></i> Earnings</a></li>
+          <li><a href="portfolio.html"><i class="fas fa-folder-open"></i> Portfolio Manager</a></li>
+        </ul>
+      </nav>
+      <div class="db-sidebar-footer">
+        <div class="db-user-profile">
+          <div class="db-user-avatar" id="editor-avatar">E</div>
+          <div class="db-user-info">
+            <div class="db-user-name" id="editor-display-name">Editor Name</div>
+            <div class="db-user-role">Creative Artist</div>
+          </div>
+        </div>
+        <button class="btn-logout" id="btn-editor-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="db-main">
+      <header class="db-header">
+        <div class="db-header-title">
+          <h2>Assigned Projects Workspace</h2>
+        </div>
+      </header>
+
+      <div class="db-content">
+        <!-- Assigned Jobs list -->
+        <div id="editor-assigned-projects-list">
+          <!-- Loaded via editor.js -->
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Shared Modal (Matches client and portfolio modal styles) -->
+  <div id="portfolio-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0, 0, 0, 0.95); z-index: 1500; display: none; align-items: center; justify-content: center; backdrop-filter: blur(15px);">
+    <button class="portfolio-modal-close" style="position: absolute; top: 30px; right: 30px; font-size: 30px; color: #fff; background: none; border: none; cursor: pointer; z-index: 10;">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="portfolio-modal-wrapper" style="width: 90%; max-width: 1000px; display: flex; flex-direction: column; gap: 15px;">
+      <h3 class="portfolio-modal-title" style="color: #fff; font-family: 'Outfit'; font-size: 24px;"></h3>
+      <video class="portfolio-modal-video" controls style="width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);"></video>
+    </div>
+  </div>
+
+  <script type="module" src="../js/script.js"></script>
+  <script type="module" src="../js/editor.js"></script>
+  <script type="module">
+    import { logoutUser } from '../js/auth.js';
+    document.getElementById("btn-editor-logout").addEventListener("click", logoutUser);
+    
+    // Wire modal close actions
+    const modal = document.getElementById("portfolio-modal");
+    modal.querySelector(".portfolio-modal-close").addEventListener("click", () => {
+      const v = modal.querySelector(".portfolio-modal-video");
+      v.pause();
+      v.src = "";
+      modal.style.display = "none";
+    });
+  </script>
+</body>
+</html>

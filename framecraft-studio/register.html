@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register an account on FrameCraft Studio workspace.">
+  <title>Register | FrameCraft Studio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">FrameCraft</div>
+  </div>
+
+  <div class="portal-container">
+    <!-- Floating Background Shapes -->
+    <div class="floating-shapes-container">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+    </div>
+
+    <!-- Portal Card -->
+    <div class="portal-card">
+      <div class="portal-header">
+        <div class="logo" onclick="window.location.href='index.html'">
+          FrameCraft<span class="logo-dot"></span>
+        </div>
+        <h2 class="portal-title">Create Account</h2>
+        <p class="portal-subtitle">Already have an account? <a href="login.html">Sign In</a></p>
+      </div>
+
+      <!-- Feedback Banner -->
+      <div id="portal-feedback-reg" class="form-feedback"></div>
+
+      <!-- Register Form -->
+      <form id="register-form">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <div class="form-control-wrapper">
+            <i class="far fa-user form-control-icon"></i>
+            <input type="text" id="reg-name" class="form-control" placeholder="John Doe" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <div class="form-control-wrapper">
+            <i class="far fa-envelope form-control-icon"></i>
+            <input type="email" id="reg-email" class="form-control" placeholder="name@domain.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Account Role</label>
+          <div class="form-control-wrapper">
+            <i class="fas fa-user-tag form-control-icon"></i>
+            <select id="reg-role" class="form-control" required>
+              <option value="client">Client (Creator / Brand)</option>
+              <option value="editor">Editor (Creative Artist)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="form-control-wrapper">
+            <i class="fas fa-lock form-control-icon"></i>
+            <input type="password" id="reg-password" class="form-control" placeholder="Minimum 6 characters" required minlength="6">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-submit glow-on-hover">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/script.js"></script>
+  <script type="module">
+    import { registerUser } from './js/auth.js';
+
+    const form = document.getElementById("register-form");
+    const feedback = document.getElementById("portal-feedback-reg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      feedback.style.display = "none";
+      feedback.className = "form-feedback";
+
+      const name = document.getElementById("reg-name").value;
+      const email = document.getElementById("reg-email").value;
+      const role = document.getElementById("reg-role").value;
+      const password = document.getElementById("reg-password").value;
+      const submitBtn = form.querySelector("button[type='submit']");
+      const originalText = submitBtn.innerHTML;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Onboarding...`;
+
+      try {
+        await registerUser(email, password, name, role);
+        // Redirect is handled automatically by auth state observer in auth.js
+      } catch (err) {
+        feedback.className = "form-feedback error";
+        feedback.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Account Creation Failed: ${err.message}`;
+        feedback.style.display = "flex";
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+      }
+    });
+  </script>
+</body>
+</html>

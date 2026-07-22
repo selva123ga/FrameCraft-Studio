@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Submit editing briefs and contact FrameCraft Studio for video collaboration requests.">
+  <title>Contact Us | FrameCraft Studio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 50px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">FrameCraft</div>
+  </div>
+
+  <!-- Floating Background Shapes -->
+  <div class="floating-shapes-container">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo" onclick="window.location.href='index.html'">
+      FrameCraft<span class="logo-dot"></span>
+    </div>
+    <button class="hamburger">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li id="nav-auth-btn"><a href="login.html" class="nav-cta">Client Portal</a></li>
+    </ul>
+  </nav>
+
+  <!-- Banner Header -->
+  <section class="section" style="padding-top: 160px; padding-bottom: 60px; text-align: center;">
+    <div class="section-header">
+      <span class="section-subtitle">Reach Out</span>
+      <h1 class="section-title" style="font-size: 52px;">Let's Create Together</h1>
+      <p class="section-desc">Submit your project parameters and our team will get in touch with you shortly.</p>
+    </div>
+  </section>
+
+  <!-- Form Details -->
+  <section class="section" style="padding-top: 10px; padding-bottom: 100px;">
+    <div class="contact-wrapper">
+      
+      <!-- Contact Form -->
+      <div class="glass-card" style="padding: 40px;">
+        <h3 style="font-size: 22px; margin-bottom: 25px;">Submit Project Brief</h3>
+        
+        <!-- Feedback messages -->
+        <div id="form-feedback-contact" class="form-feedback"></div>
+
+        <form id="contact-form">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <div class="form-control-wrapper">
+                <input type="text" id="contact-name" class="form-control" placeholder="John Doe" required style="padding-left: 20px;">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <div class="form-control-wrapper">
+                <input type="email" id="contact-email" class="form-control" placeholder="john@example.com" required style="padding-left: 20px;">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Select Service Type</label>
+            <div class="form-control-wrapper">
+              <select id="contact-service" class="form-control" style="padding-left: 20px;" required>
+                <option value="YouTube Editing">YouTube Editing</option>
+                <option value="Instagram Reels">Instagram Reels</option>
+                <option value="TikTok Editing">TikTok Editing</option>
+                <option value="Wedding Films">Wedding Films</option>
+                <option value="Corporate Videos">Corporate Videos</option>
+                <option value="Motion Graphics">Motion Graphics</option>
+                <option value="Color Grading">Color Grading</option>
+                <option value="Thumbnail Design">Thumbnail Design</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Project Description</label>
+            <div class="form-control-wrapper">
+              <textarea id="contact-message" class="form-control" rows="5" placeholder="Outline footage size, references, and style directions..." required style="padding-left: 20px; font-family: inherit; resize: none;"></textarea>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="form-group">
+              <label class="form-label">Approx Budget ($)</label>
+              <div class="form-control-wrapper">
+                <input type="number" id="contact-budget" class="form-control" placeholder="e.g. 500" required style="padding-left: 20px;">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Target Deadline</label>
+              <div class="form-control-wrapper">
+                <input type="date" id="contact-deadline" class="form-control" required style="padding-left: 20px;">
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-submit glow-on-hover" style="margin-bottom: 0; margin-top: 10px;">Send Brief</button>
+        </form>
+      </div>
+
+      <!-- General Info -->
+      <div style="display: flex; flex-direction: column; gap: 30px; justify-content: center;">
+        <div class="glass-card" style="padding: 30px;">
+          <h4 style="font-size: 18px; margin-bottom: 10px; color: var(--accent-cyan);"><i class="fas fa-paper-plane" style="margin-right: 10px;"></i> Direct Email</h4>
+          <p style="color: var(--text-secondary); font-size: 14px;">Drop us a line at <strong>info@framecraft.com</strong> for bulk subscription pricing.</p>
+        </div>
+        <div class="glass-card" style="padding: 30px;">
+          <h4 style="font-size: 18px; margin-bottom: 10px; color: var(--accent-purple);"><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Studio Location</h4>
+          <p style="color: var(--text-secondary); font-size: 14px;">742 Evergreen Terrace, Suite 100, Los Angeles, California.</p>
+        </div>
+        <div class="glass-card" style="padding: 30px;">
+          <h4 style="font-size: 18px; margin-bottom: 10px; color: var(--accent-pink);"><i class="fas fa-users" style="margin-right: 10px;"></i> Creator Roster</h4>
+          <p style="color: var(--text-secondary); font-size: 14px;">Are you a video editor? <a href="register.html" style="color: var(--accent-pink); font-weight: bold; text-decoration: underline;">Apply to become an editor</a> and get paid tasks.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          FrameCraft<span class="logo-dot"></span>
+        </div>
+        <p>Premium video editing craft workspace matching creators and professional editors.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 FrameCraft Studio. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/script.js"></script>
+  <script type="module" src="js/animations.js"></script>
+  <script type="module">
+    import { fDb } from './js/firebase.js';
+
+    document.getElementById("contact-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const feedback = document.getElementById("form-feedback-contact");
+      feedback.style.display = "none";
+      feedback.className = "form-feedback";
+
+      const name = document.getElementById("contact-name").value;
+      const email = document.getElementById("contact-email").value;
+      const service = document.getElementById("contact-service").value;
+      const message = document.getElementById("contact-message").value;
+      const budget = document.getElementById("contact-budget").value;
+      const deadline = document.getElementById("contact-deadline").value;
+
+      try {
+        await fDb.addDoc('messages', {
+          name,
+          email,
+          service,
+          message,
+          budget,
+          deadline,
+          createdAt: new Date().toISOString()
+        });
+
+        feedback.className = "form-feedback success";
+        feedback.innerHTML = `<i class="fas fa-check-circle"></i> Brief submitted successfully! We will contact you soon.`;
+        feedback.style.display = "flex";
+        document.getElementById("contact-form").reset();
+      } catch (error) {
+        feedback.className = "form-feedback error";
+        feedback.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Submission failed: ${error.message}`;
+        feedback.style.display = "flex";
+      }
+    });
+  </script>
+</body>
+</html>

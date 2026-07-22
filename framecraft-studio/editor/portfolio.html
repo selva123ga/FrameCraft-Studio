@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Manager | FrameCraft Studio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/login.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">FrameCraft</div>
+  </div>
+
+  <div class="db-container">
+    
+    <!-- Sidebar -->
+    <aside class="db-sidebar">
+      <div class="db-sidebar-brand">
+        <div class="logo">
+          FrameCraft<span class="logo-dot"></span>
+        </div>
+      </div>
+      <nav class="db-sidebar-menu">
+        <ul>
+          <li><a href="dashboard.html"><i class="fas fa-tasks"></i> Workbench</a></li>
+          <li><a href="assigned-projects.html"><i class="fas fa-video"></i> Assigned Jobs</a></li>
+          <li><a href="earnings.html"><i class="fas fa-wallet"></i> Earnings</a></li>
+          <li><a href="portfolio.html" class="active"><i class="fas fa-folder-open"></i> Portfolio Manager</a></li>
+        </ul>
+      </nav>
+      <div class="db-sidebar-footer">
+        <div class="db-user-profile">
+          <div class="db-user-avatar" id="editor-avatar">E</div>
+          <div class="db-user-info">
+            <div class="db-user-name" id="editor-display-name">Editor Name</div>
+            <div class="db-user-role">Creative Artist</div>
+          </div>
+        </div>
+        <button class="btn-logout" id="btn-editor-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="db-main">
+      <header class="db-header">
+        <div class="db-header-title">
+          <h2>My Showcase Submissions</h2>
+        </div>
+      </header>
+
+      <div class="db-content">
+        <div class="db-row">
+          <!-- Submission Form -->
+          <div class="db-block glass-card">
+            <h3 class="db-block-title" style="margin-bottom: 20px;">Submit Video to Agency Showcase</h3>
+            <form id="editor-portfolio-form">
+              <div class="form-group">
+                <label class="form-label">Video Title</label>
+                <input type="text" id="p-title" class="form-control" style="padding-left: 20px;" placeholder="e.g. Travel Montage vlog" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Category</label>
+                <select id="p-category" class="form-control" style="padding-left: 20px;" required>
+                  <option value="YouTube Editing">YouTube Editing</option>
+                  <option value="Instagram Reels">Instagram Reels</option>
+                  <option value="TikTok Editing">TikTok Editing</option>
+                  <option value="Wedding Films">Wedding Films</option>
+                  <option value="Corporate Videos">Corporate Videos</option>
+                  <option value="Motion Graphics">Motion Graphics</option>
+                  <option value="Color Grading">Color Grading</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Video Source Link (Direct MP4 URL)</label>
+                <input type="url" id="p-video-url" class="form-control" style="padding-left: 20px;" placeholder="https://example.com/video.mp4" required>
+              </div>
+
+              <button type="submit" class="btn btn-primary glow-on-hover" style="width: 100%; margin-top: 10px;">Post to Agency Gallery</button>
+            </form>
+          </div>
+
+          <!-- Existing Showcase List -->
+          <div class="db-block glass-card">
+            <h3 class="db-block-title" style="margin-bottom: 20px;">Active Gallery Postings</h3>
+            <div id="editor-portfolio-list">
+              <!-- Loaded dynamically via editor.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script type="module" src="../js/script.js"></script>
+  <script type="module" src="../js/editor.js"></script>
+  <script type="module">
+    import { logoutUser } from '../js/auth.js';
+    document.getElementById("btn-editor-logout").addEventListener("click", logoutUser);
+  </script>
+</body>
+</html>

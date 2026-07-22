@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Editors | FrameCraft Studio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">FrameCraft</div>
+  </div>
+
+  <div class="db-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="db-sidebar">
+      <div class="db-sidebar-brand">
+        <div class="logo">
+          FrameCraft<span class="logo-dot"></span>
+        </div>
+      </div>
+      <nav class="db-sidebar-menu">
+        <ul>
+          <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+          <li><a href="projects.html"><i class="fas fa-tasks"></i> Manage Projects</a></li>
+          <li><a href="clients.html"><i class="fas fa-users"></i> Manage Clients</a></li>
+          <li><a href="editors.html" class="active"><i class="fas fa-user-edit"></i> Manage Editors</a></li>
+          <li><a href="settings.html"><i class="fas fa-sliders-h"></i> System Settings</a></li>
+        </ul>
+      </nav>
+      <div class="db-sidebar-footer">
+        <div class="db-user-profile">
+          <div class="db-user-avatar" id="admin-avatar">A</div>
+          <div class="db-user-info">
+            <div class="db-user-name" id="admin-display-name">Admin Name</div>
+            <div class="db-user-role">Administrator</div>
+          </div>
+        </div>
+        <button class="btn-logout" id="btn-admin-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="db-main">
+      <header class="db-header">
+        <div class="db-header-title">
+          <h2>Manage Editors</h2>
+        </div>
+      </header>
+
+      <div class="db-content">
+        <div class="db-block glass-card">
+          <h3 class="db-block-title" style="margin-bottom: 20px;">Vetted Video Editors</h3>
+          <div class="db-table-wrapper">
+            <table class="db-table">
+              <thead>
+                <tr>
+                  <th>Display Name</th>
+                  <th>Email Address</th>
+                  <th>Role</th>
+                  <th>Registration Date</th>
+                </tr>
+              </thead>
+              <tbody id="admin-editors-table-body">
+                <!-- Loaded dynamically via admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script type="module" src="../js/script.js"></script>
+  <script type="module" src="../js/admin.js"></script>
+  <script type="module">
+    import { logoutUser } from '../js/auth.js';
+    document.getElementById("btn-admin-logout").addEventListener("click", logoutUser);
+  </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor Dashboard | FrameCraft Studio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">FrameCraft</div>
+  </div>
+
+  <div class="db-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="db-sidebar">
+      <div class="db-sidebar-brand">
+        <div class="logo">
+          FrameCraft<span class="logo-dot"></span>
+        </div>
+      </div>
+      <nav class="db-sidebar-menu">
+        <ul>
+          <li><a href="dashboard.html" class="active"><i class="fas fa-tasks"></i> Workbench</a></li>
+          <li><a href="assigned-projects.html"><i class="fas fa-video"></i> Assigned Jobs</a></li>
+          <li><a href="earnings.html"><i class="fas fa-wallet"></i> Earnings</a></li>
+          <li><a href="portfolio.html"><i class="fas fa-folder-open"></i> Portfolio Manager</a></li>
+        </ul>
+      </nav>
+      <div class="db-sidebar-footer">
+        <div class="db-user-profile">
+          <div class="db-user-avatar" id="editor-avatar">E</div>
+          <div class="db-user-info">
+            <div class="db-user-name" id="editor-display-name">Editor Name</div>
+            <div class="db-user-role">Creative Artist</div>
+          </div>
+        </div>
+        <button class="btn-logout" id="btn-editor-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Workbench -->
+    <main class="db-main">
+      <header class="db-header">
+        <div class="db-header-title">
+          <h2>Creative Workbench</h2>
+        </div>
+      </header>
+
+      <div class="db-content">
+        <!-- Metrics -->
+        <div class="db-grid-4">
+          <div class="db-card-metric glass-card">
+            <div class="db-metric-info">
+              <h3>Active Cuts</h3>
+              <div class="db-metric-value" id="metric-active-jobs">0</div>
+            </div>
+            <div class="db-metric-icon"><i class="fas fa-hourglass-start"></i></div>
+          </div>
+          <div class="db-card-metric glass-card">
+            <div class="db-metric-info">
+              <h3>Deliveries</h3>
+              <div class="db-metric-value" id="metric-completed-jobs">0</div>
+            </div>
+            <div class="db-metric-icon"><i class="fas fa-check-double"></i></div>
+          </div>
+          <div class="db-card-metric glass-card">
+            <div class="db-metric-info">
+              <h3>Net Revenue</h3>
+              <div class="db-metric-value" id="metric-earnings">$0</div>
+            </div>
+            <div class="db-metric-icon"><i class="fas fa-hand-holding-dollar"></i></div>
+          </div>
+          <div class="db-card-metric glass-card">
+            <div class="db-metric-info">
+              <h3>Avg Score</h3>
+              <div class="db-metric-value" id="metric-rating">5.0 / 5.0</div>
+            </div>
+            <div class="db-metric-icon"><i class="far fa-star"></i></div>
+          </div>
+        </div>
+
+        <div class="db-row-equal">
+          <!-- Availability Panel -->
+          <div class="db-block glass-card">
+            <div class="db-block-header">
+              <h3 class="db-block-title">Availability Roster Setting</h3>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 25px;">
+              Toggle your availability state. When active, system administrators can assign new projects and incoming cuts to your roster.
+            </p>
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 15px; background: rgba(255,255,255,0.01); border: 1px solid var(--glass-border); border-radius: 12px;">
+              <span style="font-weight: 600; font-size: 15px;">Accepting New Video Cuts</span>
+              <label class="switch">
+                <input type="checkbox" id="availability-toggle" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Recent Jobs Table -->
+          <div class="db-block glass-card">
+            <div class="db-block-header">
+              <h3 class="db-block-title">Recent Tasks</h3>
+            </div>
+            <div class="db-table-wrapper">
+              <table class="db-table">
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                    <th>Cut (75%)</th>
+                  </tr>
+                </thead>
+                <tbody id="editor-recent-jobs">
+                  <!-- Loaded via editor.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script type="module" src="../js/script.js"></script>
+  <script type="module" src="../js/editor.js"></script>
+  <script type="module">
+    import { logoutUser } from '../js/auth.js';
+    document.getElementById("btn-editor-logout").addEventListener("click", logoutUser);
+  </script>
+</body>
+</html>

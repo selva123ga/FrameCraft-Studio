@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View FrameCraft Studio premium video editing showcase: motion graphics, vlogs, corporate, color grades.">
+  <title>Portfolio Showcase | FrameCraft Studio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Portfolio Specific Page Customizations */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .portfolio-card {
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .portfolio-thumbnail-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* 16:9 Aspect Ratio */
+      background: var(--bg-tertiary);
+      overflow: hidden;
+    }
+    .portfolio-thumbnail-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .portfolio-thumbnail-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(8, 8, 10, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 5;
+    }
+    .portfolio-card:hover .portfolio-thumbnail-overlay {
+      opacity: 1;
+    }
+    .portfolio-play-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      color: var(--bg-primary);
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: var(--cyan-glow);
+    }
+    .portfolio-play-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px rgba(0, 242, 254, 0.7);
+    }
+    .portfolio-info-block {
+      padding: 20px;
+      border-top: 1px solid var(--glass-border);
+    }
+    .portfolio-item-category {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .portfolio-item-title {
+      font-size: 16px;
+      color: var(--text-primary);
+      margin: 5px 0 15px;
+    }
+    .portfolio-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portfolio-act-btn {
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s ease;
+    }
+    .portfolio-act-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--glass-border-hover);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .portfolio-act-btn.active {
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      background: rgba(0, 242, 254, 0.05);
+    }
+    
+    .filter-btn-group {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 50px;
+    }
+    
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      color: var(--bg-primary);
+      background: var(--gradient-primary);
+      border-color: transparent;
+      box-shadow: var(--cyan-glow);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">FrameCraft</div>
+  </div>
+
+  <!-- Floating Background Shapes -->
+  <div class="floating-shapes-container">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo" onclick="window.location.href='index.html'">
+      FrameCraft<span class="logo-dot"></span>
+    </div>
+    <button class="hamburger">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li id="nav-auth-btn"><a href="login.html" class="nav-cta">Client Portal</a></li>
+    </ul>
+  </nav>
+
+  <!-- Banner Header -->
+  <section class="section" style="padding-top: 160px; padding-bottom: 60px; text-align: center;">
+    <div class="section-header">
+      <span class="section-subtitle">Our Deliverables</span>
+      <h1 class="section-title" style="font-size: 52px;">Visual Showcases</h1>
+      <p class="section-desc">Explore projects delivered to clients. Hover cards to play fast previews.</p>
+    </div>
+  </section>
+
+  <!-- Categories Filter -->
+  <section class="section" style="padding-top: 10px; padding-bottom: 100px;">
+    <div class="filter-btn-group">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="youtube-editing">YouTube Videos</button>
+      <button class="filter-btn" data-filter="instagram-reels">Instagram Reels</button>
+      <button class="filter-btn" data-filter="tiktok-editing">TikToks</button>
+      <button class="filter-btn" data-filter="motion-graphics">Motion Graphics</button>
+      <button class="filter-btn" data-filter="color-grading">Color Grading</button>
+      <button class="filter-btn" data-filter="corporate-videos">Corporate</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="portfolio-grid">
+      <!-- Generated via portfolio.js -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          FrameCraft<span class="logo-dot"></span>
+        </div>
+        <p>Premium video editing craft workspace matching creators and professional editors.</p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Client Portal</a></li>
+          <li><a href="register.html">Become an Editor</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 FrameCraft Studio. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/script.js"></script>
+  <script type="module" src="js/animations.js"></script>
+  <script type="module" src="js/portfolio.js"></script>
+</body>
+</html>
